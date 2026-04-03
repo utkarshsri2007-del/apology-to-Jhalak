@@ -8,7 +8,10 @@
     body{
       margin:0;
       font-family:'Segoe UI', sans-serif;
-      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      background: linear-gradient(135deg, #a18cd1, #fbc2eb, #fad0c4);
+      background-size: 300% 300%;
+      animation: gradientMove 10s ease infinite;
+
       display:flex;
       justify-content:center;
       align-items:center;
@@ -18,6 +21,12 @@
       overflow:hidden;
     }
 
+    @keyframes gradientMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
     .box{
       max-width:650px;
       background: rgba(255,255,255,0.85);
@@ -25,8 +34,7 @@
       border-radius:20px;
       box-shadow:0 10px 30px rgba(0,0,0,0.2);
       animation: fadeIn 1s ease-in-out;
-      position: relative;
-      z-index: 2;
+      backdrop-filter: blur(10px);
     }
 
     h2{
@@ -57,46 +65,15 @@
       100%{transform:scale(1);}
     }
 
-    /* floating hearts */
-    .heart-float{
-      position:absolute;
-      width:15px;
-      height:15px;
-      background:red;
-      opacity:0.4;
-      transform:rotate(45deg);
-      animation: floatUp 6s linear infinite;
-    }
-
-    .heart-float::before,
-    .heart-float::after{
-      content:"";
-      width:15px;
-      height:15px;
-      background:red;
-      position:absolute;
-      border-radius:50%;
-    }
-
-    .heart-float::before{ top:-7px; left:0; }
-    .heart-float::after{ left:-7px; top:0; }
-
-    @keyframes floatUp{
-      0%{transform:translateY(100vh) rotate(45deg); opacity:0;}
-      50%{opacity:0.4;}
-      100%{transform:translateY(-10vh) rotate(45deg); opacity:0;}
+    .footer{
+      margin-top:10px;
+      font-size:13px;
+      color:#555;
     }
   </style>
 </head>
 
 <body>
-
-  <!-- floating hearts -->
-  <div class="heart-float" style="left:10%; animation-delay:0s;"></div>
-  <div class="heart-float" style="left:30%; animation-delay:2s;"></div>
-  <div class="heart-float" style="left:50%; animation-delay:1s;"></div>
-  <div class="heart-float" style="left:70%; animation-delay:3s;"></div>
-  <div class="heart-float" style="left:90%; animation-delay:1.5s;"></div>
 
   <div class="box">
 
@@ -123,6 +100,10 @@
     </p>
 
     <div class="heart">🤍</div>
+
+    <div class="footer">
+      Made with honesty and care 🙂
+    </div>
 
   </div>
 
